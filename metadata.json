@@ -1,0 +1,6 @@
+{
+  "name": "Marmalade — Brands & Websites by Maya",
+  "description": "Marmalade makes brands and websites for small, brave companies. Friendly, fast and easy to work with.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
