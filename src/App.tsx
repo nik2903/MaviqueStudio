@@ -73,21 +73,21 @@ interface PageSeoConfig {
 const PAGE_METADATA: Record<'home' | 'about', PageSeoConfig> = {
   home: {
     path: '/',
-    title: 'Mavique — Brands & Websites for Ambitious Businesses',
+    title: 'Mavique — Websites for Ambitious Businesses',
     description:
-      'Mavique crafts custom brand identities and fast, responsive websites for small businesses and founders. Explore projects, packages, and client reviews.',
+      'Mavique crafts fast, custom, responsive websites for small businesses and founders. Explore projects, packages, and client reviews.',
     ogType: 'website',
     ogImage: '/og-home.jpg',
-    ogImageAlt: 'Mavique Studio portfolio preview featuring custom brand and web design',
+    ogImageAlt: 'Mavique Studio portfolio preview featuring custom web design',
   },
   about: {
     path: '/about',
-    title: 'About Naitik — Brand & Web Designer at Mavique',
+    title: 'About Naitik — Web Designer at Mavique',
     description:
-      'Meet Naitik, the freelance brand and web designer behind Mavique Studio. Explore his story, design workflow, experience, and start a project.',
+      'Meet Naitik, the freelance web designer behind Mavique Studio. Explore his story, design workflow, experience, and start a project.',
     ogType: 'profile',
     ogImage: '/og-about.jpg',
-    ogImageAlt: 'About Naitik — Brand and Web Designer at Mavique Studio',
+    ogImageAlt: 'About Naitik — Web Designer at Mavique Studio',
   },
 };
 
@@ -140,7 +140,7 @@ function updateJsonLd(page: 'home' | 'about', canonicalUrl: string, imageUrl: st
           mainEntity: {
             '@type': 'Person',
             name: 'Naitik',
-            jobTitle: 'Brand & Web Designer',
+            jobTitle: 'Web Designer',
             worksFor: {
               '@type': 'Organization',
               name: 'Mavique Studio',

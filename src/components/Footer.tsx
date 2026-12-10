@@ -32,7 +32,7 @@ export function Footer({ onNavigateSection, onOpenContact }: FooterProps) {
             </motion.a>
 
             <p className="mt-5 text-[17px] leading-[1.58] text-[#5B626B] dark:text-[#9CA3AF] max-w-[290px]">
-              Brand and web designer helping ambitious businesses worldwide.
+              Web designer helping ambitious businesses build fast, modern websites worldwide.
             </p>
           </div>
 
