@@ -225,6 +225,11 @@ export function useFirestoreReviews() {
       });
     } catch (error) {
       pendingLocalRef.current.delete(reviewId);
+      setReviews((prev) => {
+        const reverted = prev.filter((r) => r.id !== reviewId);
+        writeCachedReviews(reverted);
+        return reverted;
+      });
       handleFirestoreError(error, OperationType.CREATE, docPath);
     }
 

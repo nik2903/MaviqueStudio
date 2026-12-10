@@ -20,10 +20,11 @@ service cloud.firestore {
     // Validation Blueprint synced verbatim with firebase-blueprint.json
     function isValidReview(data) {
       return data.keys().hasAll(['name', 'rating', 'quote', 'date', 'createdAt'])
-        && data.keys().hasOnly(['name', 'rating', 'quote', 'date', 'createdAt'])
+        && data.keys().hasOnly(['name', 'rating', 'quote', 'date', 'createdAt', 'role'])
         && data.name is string
         && data.name.size() >= 1
         && data.name.size() <= 80
+        && (!('role' in data) || (data.role is string && data.role.size() <= 100))
         && data.rating is int
         && data.rating >= 1
         && data.rating <= 5

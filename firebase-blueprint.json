@@ -11,6 +11,11 @@
           "minLength": 1,
           "maxLength": 80
         },
+        "role": {
+          "type": "string",
+          "description": "Optional legacy role/project label.",
+          "maxLength": 100
+        },
         "rating": {
           "type": "integer",
           "description": "Star rating from 1 to 5.",
