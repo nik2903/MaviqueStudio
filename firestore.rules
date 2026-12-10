@@ -1,0 +1,49 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default-Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable Hardened Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    // Validation Blueprint synced verbatim with firebase-blueprint.json
+    function isValidReview(data) {
+      return data.keys().hasAll(['name', 'rating', 'quote', 'date', 'createdAt'])
+        && data.keys().hasOnly(['name', 'rating', 'quote', 'date', 'createdAt'])
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 80
+        && data.rating is int
+        && data.rating >= 1
+        && data.rating <= 5
+        && data.quote is string
+        && data.quote.size() >= 3
+        && data.quote.size() <= 600
+        && data.date is string
+        && data.date.size() >= 4
+        && data.date.size() <= 32
+        && data.createdAt is timestamp
+        && data.createdAt == request.time;
+    }
+
+    // Publicly readable, append-only validated client reviews
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId);
+      allow list: if request.query.limit != null && request.query.limit <= 50;
+      allow create: if isValidId(reviewId) && isValidReview(incoming());
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}

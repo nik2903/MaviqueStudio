@@ -6,6 +6,7 @@
 import { AnimatePresence, MotionConfig, motion, useScroll, useSpring } from 'motion/react';
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { CustomCursor } from './components/CustomCursor';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
@@ -83,7 +84,7 @@ const PAGE_METADATA: Record<'home' | 'about', PageSeoConfig> = {
     path: '/about',
     title: 'About Naitik — Brand & Web Designer at Mavique',
     description:
-      'Meet Naitik, the freelance brand and web designer behind Mavique Studio. Explore his story, AI design workflow, experience, and start a project.',
+      'Meet Naitik, the freelance brand and web designer behind Mavique Studio. Explore his story, design workflow, experience, and start a project.',
     ogType: 'profile',
     ogImage: '/og-about.jpg',
     ogImageAlt: 'About Naitik — Brand and Web Designer at Mavique Studio',
@@ -273,32 +274,34 @@ export default function App() {
           onOpenContact={handleOpenAboutPage}
         />
         <main>
-          <AnimatePresence mode="wait">
-            {page === 'about' ? (
-              <motion.div
-                key="about-page"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <Suspense fallback={<AboutPageFallback />}>
-                  <AboutPage onBackHome={() => handleNavigateSection('top')} />
-                </Suspense>
-              </motion.div>
-            ) : (
-              <motion.div
-                key="home-page"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2 }}
-              >
-                <Hero onInquire={handleOpenAboutPage} />
-                <PortfolioSections onOpenAboutPage={handleOpenAboutPage} />
-              </motion.div>
-            )}
-          </AnimatePresence>
+          <ErrorBoundary>
+            <AnimatePresence mode="wait">
+              {page === 'about' ? (
+                <motion.div
+                  key="about-page"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <Suspense fallback={<AboutPageFallback />}>
+                    <AboutPage onBackHome={() => handleNavigateSection('top')} />
+                  </Suspense>
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="home-page"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <Hero onInquire={handleOpenAboutPage} />
+                  <PortfolioSections onOpenAboutPage={handleOpenAboutPage} />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </ErrorBoundary>
         </main>
         <Footer
           onNavigateSection={handleNavigateSection}

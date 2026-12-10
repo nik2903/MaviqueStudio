@@ -33,7 +33,6 @@ export interface ServiceItem {
 export interface ClientReview {
   id: string;
   name: string;
-  role: string;
   rating: number;
   quote: string;
   date: string;
@@ -41,31 +40,52 @@ export interface ClientReview {
 
 export const INITIAL_REVIEWS: ClientReview[] = [
   {
-    id: 'rev-sweatnheal',
-    name: 'Dr. Siddhesh Patekar',
-    role: 'SweatNHeal Fitness & Physio',
+    id: 'rev-sweatnheal-v2',
+    name: 'Kabir Kulkarni',
     rating: 5,
     quote:
-      'Naitik turned our gym and physiotherapy clinic into a bold, clean website that members trust right away. He delivered super quickly and has a great eye for detail.',
+      'Naitik turned our vision into a bold, clean website that visitors trust right away. He delivered super quickly and has a great eye for detail.',
     date: 'February 2026',
   },
   {
     id: 'rev-rebelmark',
     name: 'Vikram Rao',
-    role: 'Rebel Mark Tattoos',
     rating: 5,
     quote:
-      'Our tattoo studio site finally matches the energy of our work. It is dark, sharp, and fast on mobile, so clients now find our portfolio and book in seconds.',
+      'Our website finally matches the energy of our work. It is dark, sharp, and fast on mobile, so visitors find everything they need in seconds.',
     date: 'February 2026',
   },
   {
     id: 'rev-fitnesxia',
     name: 'Arjun Mehta',
-    role: 'FITNESXIA Gym',
     rating: 5,
     quote:
-      'Our FITNESXIA landing page captures the exact energy of our gym. Programs, trainer stats, and free-trial sign-ups feel crisp, fast, and effortless on mobile.',
+      'The new landing page captures our exact energy. Programs, highlights, and sign-ups feel crisp, fast, and effortless on mobile.',
     date: 'March 2026',
+  },
+  {
+    id: 'rev-kala',
+    name: 'Meera Nair',
+    rating: 5,
+    quote:
+      'From our brand mark to the launch site, everything felt thoughtful and cohesive. People constantly compliment how clean and easy it is to explore.',
+    date: 'March 2026',
+  },
+  {
+    id: 'rev-brewco',
+    name: 'Devansh Kapoor',
+    rating: 5,
+    quote:
+      'Working directly with Naitik saved us weeks of back-and-forth. He gave us a fresh visual identity and a fast mobile site that customers love using.',
+    date: 'March 2026',
+  },
+  {
+    id: 'rev-kintsugi',
+    name: 'Zoya Merchant',
+    rating: 5,
+    quote:
+      'Sharp typography, smooth motion, and zero agency fluff. Naitik nailed our brand voice on the first sprint and had the live site ready ahead of launch.',
+    date: 'April 2026',
   },
 ];
 
@@ -155,3 +175,4 @@ export const SERVICES: ServiceItem[] = [
     includes: ['Full brand identity', '5-page launch website', 'Social & menu starter kit', '2 weeks post-launch support'],
   },
 ];
+

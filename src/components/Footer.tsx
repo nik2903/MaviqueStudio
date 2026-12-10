@@ -98,25 +98,15 @@ export function Footer({ onNavigateSection, onOpenContact }: FooterProps) {
             <ul className="space-y-3 text-[17px] font-semibold text-[#141414] dark:text-[#F5F5F7]">
               <li>
                 <a
-                  href="mailto:xyz@gmail.com"
-                  className="hover:text-[#F85633] transition-colors duration-150"
+                  href="mailto:Mewadanaitik200@gmail.com"
+                  className="hover:text-[#F85633] transition-colors duration-150 break-all sm:break-normal"
                 >
-                  xyz@gmail.com
+                  Mewadanaitik200@gmail.com
                 </a>
               </li>
               <li>
                 <a
-                  href="https://instagram.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#F85633] transition-colors duration-150"
-                >
-                  Instagram
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://linkedin.com"
+                  href="https://www.linkedin.com/in/naitikmewada/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-[#F85633] transition-colors duration-150"

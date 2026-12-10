@@ -7,130 +7,6 @@ interface HeroProps {
 
 const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
-function HeroStudioIllustration() {
-  return (
-    <svg
-      viewBox="0 0 280 260"
-      role="img"
-      aria-label="Mavique brand and web design studio illustration"
-      className="w-full h-full block"
-    >
-      {/* Yellow offset backdrop shape */}
-      <rect
-        x="42"
-        y="34"
-        width="206"
-        height="182"
-        rx="24"
-        transform="rotate(4 145 125)"
-        fill="#FFD43B"
-      />
-
-      {/* Sky-blue artboard card */}
-      <rect
-        x="28"
-        y="24"
-        width="206"
-        height="182"
-        rx="22"
-        transform="rotate(-2.5 131 115)"
-        fill="#B7E3FF"
-        stroke="#141414"
-        strokeWidth="3"
-      />
-
-      {/* Minimal browser window inside artboard */}
-      <g transform="rotate(-2.5 131 115)">
-        <rect
-          x="48"
-          y="46"
-          width="166"
-          height="122"
-          rx="14"
-          fill="#FFFFFF"
-          stroke="#141414"
-          strokeWidth="2.5"
-        />
-        {/* Browser top bar */}
-        <line x1="48" y1="68" x2="214" y2="68" stroke="#141414" strokeWidth="2" />
-        <circle cx="62" cy="57" r="4" fill="#F85633" />
-        <circle cx="75" cy="57" r="4" fill="#FFD43B" />
-        <circle cx="88" cy="57" r="4" fill="#C2F4D6" />
-
-        {/* Mini wireframe content */}
-        <rect x="64" y="82" width="74" height="14" rx="7" fill="#141414" />
-        <rect x="64" y="103" width="52" height="8" rx="4" fill="#D4D4D8" />
-        <rect x="64" y="116" width="44" height="8" rx="4" fill="#D4D4D8" />
-        <rect x="64" y="133" width="46" height="18" rx="9" fill="#F85633" />
-
-        {/* Right mini visual card inside browser */}
-        <rect
-          x="148"
-          y="82"
-          width="50"
-          height="68"
-          rx="10"
-          fill="#C2F4D6"
-          stroke="#141414"
-          strokeWidth="2"
-        />
-        <circle cx="173" cy="108" r="12" fill="#FFD43B" stroke="#141414" strokeWidth="2" />
-        <path
-          d="M158 136 Q173 124 188 136"
-          fill="none"
-          stroke="#141414"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        />
-      </g>
-
-      {/* Floating orange m. badge */}
-      <g transform="translate(18, 152) rotate(-11)">
-        <rect
-          x="0"
-          y="0"
-          width="56"
-          height="36"
-          rx="11"
-          fill="#F85633"
-          stroke="#141414"
-          strokeWidth="2.5"
-        />
-        <text
-          x="28"
-          y="24"
-          textAnchor="middle"
-          fill="#FFFFFF"
-          fontFamily="Cabinet Grotesk, sans-serif"
-          fontWeight="800"
-          fontSize="20"
-          letterSpacing="-0.5"
-        >
-          m.
-        </text>
-      </g>
-
-      {/* Floating 4-point sparkle star */}
-      <path
-        d="M236 16 L241 30 L255 35 L241 40 L236 54 L231 40 L217 35 L231 30 Z"
-        fill="#F85633"
-        stroke="#141414"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-
-      {/* Playful cursor arrow */}
-      <path
-        d="M216 172 L224 206 L232 195 L245 198 Z"
-        fill="#141414"
-        stroke="#FFFFFF"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 export function Hero({ onInquire }: HeroProps) {
   return (
     <section
@@ -138,29 +14,8 @@ export function Hero({ onInquire }: HeroProps) {
       className="w-full bg-white dark:bg-[#0E0E11] transition-colors duration-200 min-h-0 md:min-h-[calc(100vh-92px)] flex flex-col justify-center"
     >
       <div className="max-w-[1260px] w-full mx-auto px-5 sm:px-10 lg:px-14 pt-6 pb-12 sm:pt-8 sm:pb-16 md:pt-10 md:pb-24 relative">
-        {/* Right-hand editorial design studio illustration */}
-        <motion.a
-          href="#work"
-          aria-label="Explore selected design work"
-          initial={{ opacity: 0, scale: 0.84, y: 12 }}
-          animate={{
-            opacity: 1,
-            scale: 1,
-            y: [0, -7, 0],
-          }}
-          transition={{
-            opacity: { duration: 0.4, delay: 0.22, ease: EASE_OUT },
-            scale: { type: 'spring', stiffness: 260, damping: 20, delay: 0.22 },
-            y: { duration: 4.8, repeat: Infinity, ease: 'easeInOut', delay: 0.8 },
-          }}
-          whileHover={{ scale: 1.04, rotate: -1.5, transition: { duration: 0.18 } }}
-          className="hidden md:block w-[210px] lg:w-[270px] aspect-[280/260] absolute right-8 lg:right-14 top-8 lg:top-10 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F85633] rounded-2xl"
-        >
-          <HeroStudioIllustration />
-        </motion.a>
-
         {/* Main Hero Typography */}
-        <div className="max-w-[900px]">
+        <div className="max-w-[960px]">
           <motion.h1
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -248,13 +103,6 @@ export function Hero({ onInquire }: HeroProps) {
               </motion.span>
             </a>
           </motion.div>
-
-          {/* Mobile-only compact studio illustration */}
-          <div className="md:hidden mt-10 flex justify-center sm:justify-start">
-            <a href="#work" aria-label="Explore selected design work" className="w-[215px] block">
-              <HeroStudioIllustration />
-            </a>
-          </div>
         </div>
       </div>
     </section>

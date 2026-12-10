@@ -12,50 +12,50 @@ const SKILL_GROUPS = [
   {
     label: 'Brand & Logo',
     pillClass: 'bg-[#FFE2DA] hover:bg-[#FFD2C6] text-[#141414]',
-    items: ['AI Logo Design', 'Visual Identity', 'Brand Guides', 'Packaging Mockups'],
+    items: ['Logo Design', 'Visual Identity', 'Brand Guides', 'Packaging Mockups'],
   },
   {
-    label: 'Web',
+    label: 'Web & UI',
     pillClass: 'bg-[#B7E3FF] hover:bg-[#9FD8FC] text-[#141414]',
-    items: ['AI Website Design', 'Responsive UI', 'Landing Pages', 'Live Deployment'],
+    items: ['Custom Web Design', 'Responsive UI', 'Landing Pages', 'Frontend Development'],
   },
   {
-    label: 'AI Workflow',
+    label: 'Launch & Craft',
     pillClass: 'bg-[#E6DEFF] hover:bg-[#D8CCFF] text-[#141414]',
-    items: ['Prompt Craft', 'Multi-Platform Builds', 'Rapid Prototyping', 'Free Tool Stack'],
+    items: ['Design Systems', 'Motion & Polish', 'Speed Optimization', 'Live Deployment'],
   },
 ];
 
-const AI_TOOLS = [
+const STUDIO_TOOLS = [
   {
-    name: 'Google AI Studio',
+    name: 'Figma',
     description:
-      'Building complete AI-generated websites, interactive layouts, and live web apps from scratch.',
+      'Designing wireframes, custom typography, visual brand systems, and responsive UI layouts.',
   },
   {
-    name: 'Gemini AI',
+    name: 'React & TypeScript',
     description:
-      'Crafting logo concepts, brand naming, visual directions, and crisp website copy.',
+      'Building fast, interactive, component-driven websites with clean production code.',
   },
   {
-    name: 'ChatGPT',
+    name: 'Tailwind CSS',
     description:
-      'Structuring page sections, refining UX writing, and brainstorming logo ideas.',
+      'Crafting crisp, mobile-first layouts and polished light and dark-mode interfaces.',
   },
   {
-    name: 'Arena.ai',
+    name: 'Motion',
     description:
-      'Comparing AI models side-by-side to pick the cleanest code and strongest design output.',
+      'Adding smooth, purposeful micro-interactions and natural page transitions.',
   },
   {
-    name: 'Free Web Hosting',
+    name: 'Firebase',
     description:
-      'Launching finished client websites fast on Netlify and modern free platforms.',
+      'Powering real-time databases and dynamic client features with instant live updates.',
   },
   {
-    name: 'Canva & Figma',
+    name: 'Vercel & Netlify',
     description:
-      'Polishing AI-generated logos, vector marks, and export-ready brand files.',
+      'Deploying fast, reliable client websites on modern global edge hosting.',
   },
 ];
 
@@ -74,7 +74,7 @@ const WORK_HISTORY = [
     role: 'Website Design',
     organization: 'Freelancing · Mavique Studio',
     description:
-      'Designing modern, AI-assisted websites and custom brand visuals for small businesses and founders.',
+      'Designing and building custom responsive websites and visual identities for small businesses and founders.',
   },
 ];
 
@@ -130,11 +130,11 @@ export function AboutPage({ onBackHome }: AboutPageProps) {
 
               <div className="mt-8 sm:mt-9 flex flex-wrap items-center gap-4 sm:gap-6">
                 <motion.a
-                  href="mailto:xyz@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20Mavique%20Studio"
+                  href="mailto:Mewadanaitik200@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20Mavique%20Studio"
                   whileHover="hover"
                   className="w-full sm:w-auto justify-center bg-[#181818] dark:bg-[#F5F5F7] text-white dark:text-[#141414] font-semibold text-[16px] sm:text-[17px] px-6 sm:px-7 py-3.5 rounded-[12px] shadow-[4px_4px_0px_#F85633] inline-flex items-center gap-3 hover:translate-x-[1.5px] hover:translate-y-[1.5px] hover:shadow-[2.5px_2.5px_0px_#F85633] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all duration-150 whitespace-nowrap shrink-0"
                 >
-                  <span>Say hello · xyz@gmail.com</span>
+                  <span>Say hello · Mewadanaitik200@gmail.com</span>
                   <motion.span
                     variants={{ hover: { x: 3 } }}
                     transition={{ duration: 0.15 }}
@@ -213,11 +213,11 @@ export function AboutPage({ onBackHome }: AboutPageProps) {
               className="lg:col-span-8 max-w-[680px] space-y-6 text-[19px] leading-[1.7] text-[#2F343A] dark:text-[#C8CDD5]"
             >
               <p>
-                I got hooked on design by rebuilding messy local business websites and sketching brand marks for friends long before it became my career. Today, I combine sharp brand direction with modern AI workflows to deliver custom websites and logo designs more quickly and cleanly for small teams.
+                I got hooked on design by rebuilding messy local business websites and sketching brand marks for friends long before it became my career. Today, I combine sharp brand direction with clean frontend engineering to deliver custom websites and visual identities for small teams.
               </p>
 
               <p>
-                In 2024, I launched Mavique so growing founders could get standout logo systems and live, responsive websites like SweatNHeal—moving from a raw idea to a polished launch using Google AI Studio, Gemini AI, ChatGPT, and Arena.ai without agency delays.
+                In 2024, I launched Mavique so growing founders could get standout logo systems and live, responsive websites like SweatNHeal—moving from an early concept to a polished launch without agency delays.
               </p>
 
               <motion.blockquote
@@ -234,7 +234,7 @@ export function AboutPage({ onBackHome }: AboutPageProps) {
               </motion.blockquote>
 
               <p>
-                I deliberately take on just a few studio projects each month so every client gets undivided focus. When I&apos;m away from prompting and design, you&apos;ll usually find me training at the gym, testing new web tools, or brewing strong black coffee.
+                I deliberately take on just a few studio projects each month so every client gets undivided focus. When I&apos;m away from Figma and code, you&apos;ll usually find me training at the gym, exploring new design systems, or brewing strong black coffee.
               </p>
             </motion.div>
           </div>
@@ -267,7 +267,7 @@ export function AboutPage({ onBackHome }: AboutPageProps) {
               transition={{ duration: 0.5, delay: 0.08, ease: EASE_OUT }}
               className="mt-4 text-[19px] text-[#4A5058] dark:text-[#A8B0BA] max-w-[660px]"
             >
-              I build AI-assisted websites and custom logo designs across modern platforms using accessible tools—so you get agency-grade results fast.
+              I design and build custom websites and brand identities from concept to launch—giving small teams agency-grade quality with direct collaboration.
             </motion.p>
           </div>
 
@@ -312,7 +312,7 @@ export function AboutPage({ onBackHome }: AboutPageProps) {
               </h3>
 
               <div className="divide-y divide-black/10 dark:divide-white/10 border-b border-black/10 dark:border-white/10">
-                {AI_TOOLS.map((tool) => (
+                {STUDIO_TOOLS.map((tool) => (
                   <div
                     key={tool.name}
                     className="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline"
@@ -352,7 +352,7 @@ export function AboutPage({ onBackHome }: AboutPageProps) {
             </motion.h2>
 
             <motion.a
-              href="mailto:xyz@gmail.com?subject=Full%20CV%20Request%20%E2%80%94%20Mavique%20Studio"
+              href="mailto:Mewadanaitik200@gmail.com?subject=Full%20CV%20Request%20%E2%80%94%20Mavique%20Studio"
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}

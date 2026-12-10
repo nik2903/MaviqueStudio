@@ -6,9 +6,8 @@ import {
   CaseStudy,
   SERVICES,
 } from '../data/studioData';
-import { useGoogleSheetReviews } from '../hooks/useGoogleSheetReviews';
+import { REVIEW_FIELD_LIMITS, useFirestoreReviews } from '../hooks/useFirestoreReviews';
 import { BoyPortraitIllustration } from './BoyPortraitIllustration';
-import { GoogleSheetSyncModal } from './GoogleSheetSyncModal';
 
 interface PortfolioSectionsProps {
   onOpenAboutPage: () => void;
@@ -40,94 +39,78 @@ export function PortfolioSections({ onOpenAboutPage }: PortfolioSectionsProps) {
   const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
   const [copiedEmail, setCopiedEmail] = useState(false);
 
-  const {
-    reviews,
-    isSyncing: isSyncingSheet,
-    webhookUrl,
-    sheetId,
-    sheetTitle,
-    authUser,
-    accessToken,
-    isSigningIn,
-    refreshReviews,
-    applySyncedReviews,
-    submitReview,
-    signInWithGoogle,
-    signOutGoogle,
-    saveConnection,
-  } = useGoogleSheetReviews();
+  const { reviews, submitReview } = useFirestoreReviews();
 
   const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
   const [reviewName, setReviewName] = useState('');
-  const [reviewRole, setReviewRole] = useState('');
   const [reviewRating, setReviewRating] = useState(5);
   const [reviewQuote, setReviewQuote] = useState('');
+  const [reviewError, setReviewError] = useState<string | null>(null);
   const [reviewSubmitted, setReviewSubmitted] = useState(false);
   const [isSubmittingReview, setIsSubmittingReview] = useState(false);
-  const [sheetSyncNote, setSheetSyncNote] = useState<string | null>(null);
-  const [isSheetModalOpen, setIsSheetModalOpen] = useState(false);
+  const [marqueeRevision, setMarqueeRevision] = useState(0);
 
   useEffect(() => {
-    const checkAdminHash = () => {
-      const params = new URLSearchParams(window.location.search);
-      if (window.location.hash === '#sheet-sync' || params.get('sheet-sync') === '1') {
-        setIsSheetModalOpen(true);
-      }
-    };
-    checkAdminHash();
-
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setSelectedProject(null);
         setIsReviewModalOpen(false);
-        setIsSheetModalOpen(false);
-      }
-      if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key.toLowerCase() === 'g') {
-        event.preventDefault();
-        setIsSheetModalOpen((prev) => !prev);
       }
     };
 
-    window.addEventListener('hashchange', checkAdminHash);
     window.addEventListener('keydown', handleKeyDown);
     return () => {
-      window.removeEventListener('hashchange', checkAdminHash);
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, []);
 
   const handleReviewSubmit = async (event: FormEvent) => {
     event.preventDefault();
-    if (!reviewName.trim() || !reviewQuote.trim() || isSubmittingReview) return;
+    if (isSubmittingReview) return;
 
+    const trimmedName = reviewName.trim();
+    const trimmedQuote = reviewQuote.trim();
+    if (trimmedName.length < REVIEW_FIELD_LIMITS.nameMin) {
+      setReviewError('Please enter your name.');
+      return;
+    }
+    if (trimmedQuote.length < REVIEW_FIELD_LIMITS.quoteMin) {
+      setReviewError('Please write at least 3 characters for your review.');
+      return;
+    }
+
+    setReviewError(null);
     setIsSubmittingReview(true);
     try {
       await submitReview({
-        name: reviewName,
-        role: reviewRole,
+        name: trimmedName,
         rating: reviewRating,
-        quote: reviewQuote,
+        quote: trimmedQuote,
       });
+      setMarqueeRevision((prev) => prev + 1);
+      setReviewSubmitted(true);
+      setTimeout(() => {
+        setIsReviewModalOpen(false);
+        setReviewSubmitted(false);
+        setReviewError(null);
+        setReviewName('');
+        setReviewRating(5);
+        setReviewQuote('');
+      }, 1150);
+    } catch (err) {
+      setReviewError(
+        err instanceof Error && !err.message.startsWith('{')
+          ? err.message
+          : 'Could not save your review right now. Please try again.'
+      );
     } finally {
       setIsSubmittingReview(false);
     }
-
-    setSheetSyncNote('Your feedback is now live in the reviews showcase.');
-    setReviewSubmitted(true);
-    setTimeout(() => {
-      setIsReviewModalOpen(false);
-      setReviewSubmitted(false);
-      setSheetSyncNote(null);
-      setReviewName('');
-      setReviewRole('');
-      setReviewRating(5);
-      setReviewQuote('');
-    }, 1500);
   };
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText('xyz@gmail.com');
+      await navigator.clipboard.writeText('Mewadanaitik200@gmail.com');
       setCopiedEmail(true);
       setTimeout(() => setCopiedEmail(false), 2200);
     } catch {
@@ -553,67 +536,117 @@ export function PortfolioSections({ onOpenAboutPage }: PortfolioSectionsProps) {
           </div>
         </div>
 
-        {/* Continuous Right-to-Left Marquee Track */}
-        <div className="marquee-wrapper relative w-full overflow-hidden">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none hidden sm:block absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-[#FAFAF9] dark:from-[#131418] to-transparent z-10"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none hidden sm:block absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-[#FAFAF9] dark:from-[#131418] to-transparent z-10"
-          />
+        {/* Client Review Cards: Single-pass Grid for <= 3 reviews, Continuous Marquee for 4+ reviews */}
+        {reviews.length <= 3 ? (
+          <div className="max-w-[1260px] mx-auto px-5 sm:px-10 lg:px-14">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 py-2">
+              {reviews.map((review, index) => {
+                const cardColor = REVIEW_CARD_COLORS[index % REVIEW_CARD_COLORS.length];
 
-          <div className="animate-marquee-rtl flex w-max gap-4 sm:gap-6 px-5 sm:px-6 py-2">
-            {[...reviews, ...reviews].map((review, index) => {
-              const cardColor =
-                REVIEW_CARD_COLORS[(index % reviews.length) % REVIEW_CARD_COLORS.length];
-
-              return (
-                <article
-                  key={`${review.id}-${index}`}
-                  className={`w-[280px] sm:w-[390px] shrink-0 ${cardColor} rounded-[24px] sm:rounded-[26px] p-6 sm:p-9 flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1`}
-                >
-                  <div>
-                    <div className="flex items-center gap-1 mb-3.5 sm:mb-4" aria-label={`${review.rating} out of 5 stars`}>
-                      {Array.from({ length: 5 }).map((_, starIdx) => (
-                        <Star
-                          key={starIdx}
-                          className={`w-4 h-4 ${
-                            starIdx < review.rating
-                              ? 'fill-[#141414] text-[#141414]'
-                              : 'text-[#141414]/20'
-                          }`}
-                        />
-                      ))}
-                    </div>
-
-                    <blockquote className="text-[17.5px] sm:text-[20px] leading-[1.5] sm:leading-[1.52] font-medium text-[#141414]">
-                      &ldquo;{review.quote}&rdquo;
-                    </blockquote>
-                  </div>
-
-                  <div className="mt-6 sm:mt-7 flex items-center gap-3.5 sm:gap-4">
-                    <div
-                      aria-hidden="true"
-                      className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white text-[#141414] font-display font-bold text-[15px] sm:text-[16px] tracking-[-0.01em] flex items-center justify-center shrink-0"
-                    >
-                      {getInitials(review.name)}
-                    </div>
+                return (
+                  <article
+                    key={review.id}
+                    className={`${cardColor} rounded-[24px] sm:rounded-[26px] p-6 sm:p-8 flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1`}
+                  >
                     <div>
-                      <p className="font-display font-bold text-[16.5px] sm:text-[17.5px] text-[#141414]">
-                        {review.name}
-                      </p>
-                      <p className="text-[14.5px] sm:text-[15.5px] text-[#3B4047]">
-                        {review.role}
-                      </p>
+                      <div className="flex items-center gap-1 mb-3.5 sm:mb-4" aria-label={`${review.rating} out of 5 stars`}>
+                        {Array.from({ length: 5 }).map((_, starIdx) => (
+                          <Star
+                            key={starIdx}
+                            className={`w-4 h-4 ${
+                              starIdx < review.rating
+                                ? 'fill-[#141414] text-[#141414]'
+                                : 'text-[#141414]/20'
+                            }`}
+                          />
+                        ))}
+                      </div>
+
+                      <blockquote className="text-[17.5px] sm:text-[19px] leading-[1.52] font-medium text-[#141414]">
+                        &ldquo;{review.quote}&rdquo;
+                      </blockquote>
                     </div>
-                  </div>
-                </article>
-              );
-            })}
+
+                    <div className="mt-6 sm:mt-7 flex items-center gap-3.5 sm:gap-4">
+                      <div
+                        aria-hidden="true"
+                        className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white text-[#141414] font-display font-bold text-[15px] sm:text-[16px] tracking-[-0.01em] flex items-center justify-center shrink-0"
+                      >
+                        {getInitials(review.name)}
+                      </div>
+                      <div>
+                        <p className="font-display font-bold text-[16.5px] sm:text-[17.5px] text-[#141414]">
+                          {review.name}
+                        </p>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="marquee-wrapper relative w-full overflow-hidden">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none hidden sm:block absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-[#FAFAF9] dark:from-[#131418] to-transparent z-10"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none hidden sm:block absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-[#FAFAF9] dark:from-[#131418] to-transparent z-10"
+            />
+
+            <div
+              key={marqueeRevision}
+              className="animate-marquee-rtl flex w-max gap-4 sm:gap-6 px-5 sm:px-6 py-2"
+            >
+              {[...reviews, ...reviews].map((review, index) => {
+                const cardColor =
+                  REVIEW_CARD_COLORS[(index % reviews.length) % REVIEW_CARD_COLORS.length];
+
+                return (
+                  <article
+                    key={`${review.id}-${index}`}
+                    className={`w-[280px] sm:w-[390px] shrink-0 ${cardColor} rounded-[24px] sm:rounded-[26px] p-6 sm:p-9 flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1`}
+                  >
+                    <div>
+                      <div className="flex items-center gap-1 mb-3.5 sm:mb-4" aria-label={`${review.rating} out of 5 stars`}>
+                        {Array.from({ length: 5 }).map((_, starIdx) => (
+                          <Star
+                            key={starIdx}
+                            className={`w-4 h-4 ${
+                              starIdx < review.rating
+                                ? 'fill-[#141414] text-[#141414]'
+                                : 'text-[#141414]/20'
+                            }`}
+                          />
+                        ))}
+                      </div>
+
+                      <blockquote className="text-[17.5px] sm:text-[20px] leading-[1.5] sm:leading-[1.52] font-medium text-[#141414]">
+                        &ldquo;{review.quote}&rdquo;
+                      </blockquote>
+                    </div>
+
+                    <div className="mt-6 sm:mt-7 flex items-center gap-3.5 sm:gap-4">
+                      <div
+                        aria-hidden="true"
+                        className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white text-[#141414] font-display font-bold text-[15px] sm:text-[16px] tracking-[-0.01em] flex items-center justify-center shrink-0"
+                      >
+                        {getInitials(review.name)}
+                      </div>
+                      <div>
+                        <p className="font-display font-bold text-[16.5px] sm:text-[17.5px] text-[#141414]">
+                          {review.name}
+                        </p>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </section>
 
       {/* Closing CTA */}
@@ -672,12 +705,12 @@ export function PortfolioSections({ onOpenAboutPage }: PortfolioSectionsProps) {
                 {copiedEmail ? (
                   <>
                     <Check className="w-4 h-4 text-[#F85633]" />
-                    <span>Copied xyz@gmail.com</span>
+                    <span>Copied Mewadanaitik200@gmail.com</span>
                   </>
                 ) : (
                   <>
                     <Copy className="w-4 h-4 text-[#4A5058] dark:text-[#A8B0BA]" />
-                    <span>xyz@gmail.com</span>
+                    <span>Mewadanaitik200@gmail.com</span>
                   </>
                 )}
               </button>
@@ -878,40 +911,26 @@ export function PortfolioSections({ onOpenAboutPage }: PortfolioSectionsProps) {
                     Thank you for your review!
                   </p>
                   <p className="mt-1.5 text-[17px] text-[#4A5058] dark:text-[#A8B0BA]">
-                    {sheetSyncNote || 'Your feedback is now live in the reviews showcase.'}
+                    Saved live! Your feedback is now visible to everyone.
                   </p>
                 </div>
               ) : (
                 <form onSubmit={handleReviewSubmit} className="mt-6 space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="review-name" className="block text-[14.5px] font-semibold text-[#141414] dark:text-[#F5F5F7] mb-1.5">
-                        Your name *
-                      </label>
-                      <input
-                        id="review-name"
-                        type="text"
-                        required
-                        value={reviewName}
-                        onChange={(e) => setReviewName(e.target.value)}
-                        placeholder="e.g. Aarav Patel"
-                        className="w-full px-3.5 py-2.5 rounded-[10px] border border-black/15 dark:border-white/15 bg-white dark:bg-[#101116] text-[16px] text-[#141414] dark:text-[#F5F5F7] placeholder:text-[#6B7280] focus:outline-none focus:border-[#141414] dark:focus:border-[#F85633]"
-                      />
-                    </div>
-
-                    <div>
-                      <label htmlFor="review-role" className="block text-[14.5px] font-semibold text-[#141414] dark:text-[#F5F5F7] mb-1.5">
-                        Business / Project
-                      </label>
-                      <input
-                        id="review-role"
-                        type="text"
-                        value={reviewRole}
-                        onChange={(e) => setReviewRole(e.target.value)}
-                        placeholder="e.g. Studio Owner"
-                        className="w-full px-3.5 py-2.5 rounded-[10px] border border-black/15 dark:border-white/15 bg-white dark:bg-[#101116] text-[16px] text-[#141414] dark:text-[#F5F5F7] placeholder:text-[#6B7280] focus:outline-none focus:border-[#141414] dark:focus:border-[#F85633]"
-                      />
-                    </div>
+                  <div>
+                    <label htmlFor="review-name" className="block text-[14.5px] font-semibold text-[#141414] dark:text-[#F5F5F7] mb-1.5">
+                      Your name *
+                    </label>
+                    <input
+                      id="review-name"
+                      type="text"
+                      required
+                      minLength={REVIEW_FIELD_LIMITS.nameMin}
+                      maxLength={REVIEW_FIELD_LIMITS.nameMax}
+                      value={reviewName}
+                      onChange={(e) => setReviewName(e.target.value)}
+                      placeholder="e.g. Aarav Patel"
+                      className="w-full px-3.5 py-2.5 rounded-[10px] border border-black/15 dark:border-white/15 bg-white dark:bg-[#101116] text-[16px] text-[#141414] dark:text-[#F5F5F7] placeholder:text-[#6B7280] focus:outline-none focus:border-[#141414] dark:focus:border-[#F85633]"
+                    />
                   </div>
 
                   <div>
@@ -947,12 +966,20 @@ export function PortfolioSections({ onOpenAboutPage }: PortfolioSectionsProps) {
                       id="review-quote"
                       required
                       rows={4}
+                      minLength={REVIEW_FIELD_LIMITS.quoteMin}
+                      maxLength={REVIEW_FIELD_LIMITS.quoteMax}
                       value={reviewQuote}
                       onChange={(e) => setReviewQuote(e.target.value)}
                       placeholder="Share what it was like working with Naitik..."
                       className="w-full px-3.5 py-2.5 rounded-[10px] border border-black/15 dark:border-white/15 bg-white dark:bg-[#101116] text-[16px] text-[#141414] dark:text-[#F5F5F7] placeholder:text-[#6B7280] focus:outline-none focus:border-[#141414] dark:focus:border-[#F85633] resize-none"
                     />
                   </div>
+
+                  {reviewError && (
+                    <p role="alert" className="text-[14.5px] font-medium text-[#D92D20] dark:text-[#F97066]">
+                      {reviewError}
+                    </p>
+                  )}
 
                   <button
                     type="submit"
@@ -967,25 +994,6 @@ export function PortfolioSections({ onOpenAboutPage }: PortfolioSectionsProps) {
           </motion.div>
         )}
       </AnimatePresence>
-
-      {/* Google Sheets Live Sync Modal */}
-      <GoogleSheetSyncModal
-        isOpen={isSheetModalOpen}
-        onClose={() => setIsSheetModalOpen(false)}
-        authUser={authUser}
-        accessToken={accessToken}
-        isSigningIn={isSigningIn}
-        onGoogleSignIn={signInWithGoogle}
-        onGoogleLogout={signOutGoogle}
-        sheetId={sheetId}
-        sheetTitle={sheetTitle}
-        webhookUrl={webhookUrl}
-        onSaveConnection={saveConnection}
-        onReviewsSynced={applySyncedReviews}
-        currentReviews={reviews}
-        onRefreshNow={refreshReviews}
-        isSyncing={isSyncingSheet}
-      />
     </>
   );
 }

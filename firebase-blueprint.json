@@ -1,0 +1,46 @@
+{
+  "entities": {
+    "Review": {
+      "title": "Review",
+      "description": "A public client testimonial displayed in the Mavique Studio reviews showcase.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Reviewer's display name.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "rating": {
+          "type": "integer",
+          "description": "Star rating from 1 to 5.",
+          "enum": [1, 2, 3, 4, 5]
+        },
+        "quote": {
+          "type": "string",
+          "description": "Testimonial feedback text.",
+          "minLength": 3,
+          "maxLength": 600
+        },
+        "date": {
+          "type": "string",
+          "description": "Formatted month and year string for display.",
+          "minLength": 4,
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned Firestore creation timestamp."
+        }
+      },
+      "required": ["name", "rating", "quote", "date", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Publicly readable, append-only collection of validated client reviews."
+    }
+  }
+}

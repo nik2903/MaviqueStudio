@@ -39,9 +39,8 @@ export function MaviqueLogoMark({ size = 'md' }: MaviqueLogoMarkProps) {
         className={`inline-flex items-center justify-center overflow-hidden will-change-transform dark:bg-white dark:rounded-[10px] dark:px-1 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.14)] ${dimensions}`}
       >
         <img
-          src="/assets/aistudio/Gemini_Generated_Image_vpv852vpv852vpv8_6c7df7a4.png"
+          src="/mavique-mark.png"
           alt=""
-          referrerPolicy="no-referrer"
           className="w-full h-full object-contain scale-[1.74] mix-blend-multiply dark:mix-blend-normal pointer-events-none"
         />
       </motion.span>
