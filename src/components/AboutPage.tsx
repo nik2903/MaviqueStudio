@@ -12,50 +12,50 @@ const SKILL_GROUPS = [
   {
     label: 'Brand & Logo',
     pillClass: 'bg-[#FFE2DA] hover:bg-[#FFD2C6] text-[#141414]',
-    items: ['Logo Design', 'Visual Identity', 'Brand Guides', 'Packaging Mockups'],
+    items: ['AI Logo Design', 'Visual Identity', 'Brand Guides', 'Packaging Mockups'],
   },
   {
-    label: 'Web & UI',
+    label: 'Web',
     pillClass: 'bg-[#B7E3FF] hover:bg-[#9FD8FC] text-[#141414]',
-    items: ['Custom Web Design', 'Responsive UI', 'Landing Pages', 'Frontend Development'],
+    items: ['AI Website Design', 'Responsive UI', 'Landing Pages', 'Live Deployment'],
   },
   {
-    label: 'Launch & Craft',
+    label: 'AI Workflow',
     pillClass: 'bg-[#E6DEFF] hover:bg-[#D8CCFF] text-[#141414]',
-    items: ['Design Systems', 'Motion & Polish', 'Speed Optimization', 'Live Deployment'],
+    items: ['Prompt Craft', 'Multi-Platform Builds', 'Rapid Prototyping', 'Free Tool Stack'],
   },
 ];
 
-const STUDIO_TOOLS = [
+const AI_TOOLS = [
   {
-    name: 'Figma',
+    name: 'Google AI Studio',
     description:
-      'Designing wireframes, custom typography, visual brand systems, and responsive UI layouts.',
+      'Building complete AI-generated websites, interactive layouts, and live web apps from scratch.',
   },
   {
-    name: 'React & TypeScript',
+    name: 'Gemini AI',
     description:
-      'Building fast, interactive, component-driven websites with clean production code.',
+      'Crafting logo concepts, brand naming, visual directions, and crisp website copy.',
   },
   {
-    name: 'Tailwind CSS',
+    name: 'ChatGPT',
     description:
-      'Crafting crisp, mobile-first layouts and polished light and dark-mode interfaces.',
+      'Structuring page sections, refining UX writing, and brainstorming logo ideas.',
   },
   {
-    name: 'Motion',
+    name: 'Arena.ai',
     description:
-      'Adding smooth, purposeful micro-interactions and natural page transitions.',
+      'Comparing AI models side-by-side to pick the cleanest code and strongest design output.',
   },
   {
-    name: 'Firebase',
+    name: 'Free Web Hosting',
     description:
-      'Powering real-time databases and dynamic client features with instant live updates.',
+      'Launching finished client websites fast on Netlify and modern free platforms.',
   },
   {
-    name: 'Vercel & Netlify',
+    name: 'Canva & Figma',
     description:
-      'Deploying fast, reliable client websites on modern global edge hosting.',
+      'Polishing AI-generated logos, vector marks, and export-ready brand files.',
   },
 ];
 
@@ -74,7 +74,7 @@ const WORK_HISTORY = [
     role: 'Website Design',
     organization: 'Freelancing · Mavique Studio',
     description:
-      'Designing and building custom responsive websites and visual identities for small businesses and founders.',
+      'Designing modern, AI-assisted websites and custom brand visuals for small businesses and founders.',
   },
 ];
 
@@ -213,11 +213,11 @@ export function AboutPage({ onBackHome }: AboutPageProps) {
               className="lg:col-span-8 max-w-[680px] space-y-6 text-[19px] leading-[1.7] text-[#2F343A] dark:text-[#C8CDD5]"
             >
               <p>
-                I got hooked on design by rebuilding messy local business websites and sketching brand marks for friends long before it became my career. Today, I combine sharp brand direction with clean frontend engineering to deliver custom websites and visual identities for small teams.
+                I got hooked on design by rebuilding messy local business websites and sketching brand marks for friends long before it became my career. Today, I combine sharp brand direction with modern AI workflows to deliver custom websites and logo designs more quickly and cleanly for small teams.
               </p>
 
               <p>
-                In 2024, I launched Mavique so growing founders could get standout logo systems and live, responsive websites like SweatNHeal—moving from an early concept to a polished launch without agency delays.
+                In 2024, I launched Mavique so growing founders could get standout logo systems and live, responsive websites like SweatNHeal—moving from a raw idea to a polished launch using Google AI Studio, Gemini AI, ChatGPT, and Arena.ai without agency delays.
               </p>
 
               <motion.blockquote
@@ -234,7 +234,7 @@ export function AboutPage({ onBackHome }: AboutPageProps) {
               </motion.blockquote>
 
               <p>
-                I deliberately take on just a few studio projects each month so every client gets undivided focus. When I&apos;m away from Figma and code, you&apos;ll usually find me training at the gym, exploring new design systems, or brewing strong black coffee.
+                I deliberately take on just a few studio projects each month so every client gets undivided focus. When I&apos;m away from prompting and design, you&apos;ll usually find me training at the gym, testing new web tools, or brewing strong black coffee.
               </p>
             </motion.div>
           </div>
@@ -267,7 +267,7 @@ export function AboutPage({ onBackHome }: AboutPageProps) {
               transition={{ duration: 0.5, delay: 0.08, ease: EASE_OUT }}
               className="mt-4 text-[19px] text-[#4A5058] dark:text-[#A8B0BA] max-w-[660px]"
             >
-              I design and build custom websites and brand identities from concept to launch—giving small teams agency-grade quality with direct collaboration.
+              I build AI-assisted websites and custom logo designs across modern platforms using accessible tools—so you get agency-grade results fast.
             </motion.p>
           </div>
 
@@ -312,7 +312,7 @@ export function AboutPage({ onBackHome }: AboutPageProps) {
               </h3>
 
               <div className="divide-y divide-black/10 dark:divide-white/10 border-b border-black/10 dark:border-white/10">
-                {STUDIO_TOOLS.map((tool) => (
+                {AI_TOOLS.map((tool) => (
                   <div
                     key={tool.name}
                     className="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline"
