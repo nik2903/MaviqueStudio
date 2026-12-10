@@ -39,7 +39,7 @@ export function PortfolioSections({ onOpenAboutPage }: PortfolioSectionsProps) {
   const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
   const [copiedEmail, setCopiedEmail] = useState(false);
 
-  const { reviews, submitReview } = useFirestoreReviews();
+  const { reviews, liveArrivalCount, submitReview } = useFirestoreReviews();
 
   const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
   const [reviewName, setReviewName] = useState('');
@@ -597,7 +597,7 @@ export function PortfolioSections({ onOpenAboutPage }: PortfolioSectionsProps) {
             />
 
             <div
-              key={marqueeRevision}
+              key={`${marqueeRevision}-${liveArrivalCount}`}
               className="animate-marquee-rtl flex w-max gap-4 sm:gap-6 px-5 sm:px-6 py-2"
             >
               {[...reviews, ...reviews].map((review, index) => {

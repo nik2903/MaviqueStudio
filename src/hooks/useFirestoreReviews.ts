@@ -46,20 +46,16 @@ function normalizeAuthorKey(name: string): string {
   return name.trim().toLowerCase().replace(/\s+/g, ' ');
 }
 
-function dedupeReviews(list: ClientReview[]): ClientReview[] {
+function dedupeById(list: ClientReview[]): ClientReview[] {
   const seenIds = new Set<string>();
-  const seenAuthors = new Set<string>();
   const result: ClientReview[] = [];
 
   for (const review of list) {
     if (RETIRED_REVIEW_IDS.has(review.id)) continue;
     const authorKey = normalizeAuthorKey(review.name);
     if (RETIRED_AUTHOR_NAMES.has(authorKey)) continue;
-    if (seenIds.has(review.id) || (authorKey && seenAuthors.has(authorKey))) {
-      continue;
-    }
+    if (seenIds.has(review.id)) continue;
     seenIds.add(review.id);
-    if (authorKey) seenAuthors.add(authorKey);
     result.push(review);
   }
 
@@ -67,9 +63,19 @@ function dedupeReviews(list: ClientReview[]): ClientReview[] {
 }
 
 function mergeWithStarterReviews(remoteReviews: ClientReview[]): ClientReview[] {
-  const cleaned = dedupeReviews(remoteReviews);
+  const cleaned = dedupeById(remoteReviews);
   if (cleaned.length === 0) return INITIAL_REVIEWS;
-  return dedupeReviews([...cleaned, ...INITIAL_REVIEWS]);
+
+  const existingIds = new Set(cleaned.map((r) => r.id));
+  const existingStarterNames = new Set(
+    cleaned.map((r) => normalizeAuthorKey(r.name))
+  );
+  const missingStarters = INITIAL_REVIEWS.filter(
+    (starter) =>
+      !existingIds.has(starter.id) &&
+      !existingStarterNames.has(normalizeAuthorKey(starter.name))
+  );
+  return [...cleaned, ...missingStarters];
 }
 
 function readCachedReviews(): ClientReview[] {
@@ -101,10 +107,13 @@ function writeCachedReviews(nextReviews: ClientReview[]) {
 export function useFirestoreReviews() {
   const [reviews, setReviews] = useState<ClientReview[]>(readCachedReviews);
   const [isLoading, setIsLoading] = useState(true);
+  const [liveArrivalCount, setLiveArrivalCount] = useState(0);
   const [listenerError, setListenerError] = useState<Error | null>(null);
   const pendingLocalRef = useRef<Map<string, { review: ClientReview; expiresAt: number }>>(
     new Map()
   );
+  const hasLoadedInitialSnapshotRef = useRef(false);
+  const knownRemoteIdsRef = useRef<Set<string>>(new Set());
 
   useEffect(() => {
     const reviewsQuery = query(
@@ -119,12 +128,21 @@ export function useFirestoreReviews() {
         const now = Date.now();
         const remoteReviews: ClientReview[] = [];
         const remoteIds = new Set<string>();
+        let hasNewRemoteReview = false;
 
         snapshot.forEach((docSnap) => {
           const data = docSnap.data();
           const id = docSnap.id;
           if (RETIRED_REVIEW_IDS.has(id)) return;
           if (typeof data.name !== 'string' || typeof data.quote !== 'string') return;
+
+          if (
+            hasLoadedInitialSnapshotRef.current &&
+            !knownRemoteIdsRef.current.has(id) &&
+            !pendingLocalRef.current.has(id)
+          ) {
+            hasNewRemoteReview = true;
+          }
 
           remoteIds.add(id);
           remoteReviews.push({
@@ -142,6 +160,9 @@ export function useFirestoreReviews() {
           });
         });
 
+        knownRemoteIdsRef.current = remoteIds;
+        hasLoadedInitialSnapshotRef.current = true;
+
         for (const [id, entry] of pendingLocalRef.current.entries()) {
           if (remoteIds.has(id) || entry.expiresAt < now) {
             pendingLocalRef.current.delete(id);
@@ -155,6 +176,9 @@ export function useFirestoreReviews() {
         const merged = mergeWithStarterReviews([...pendingReviews, ...remoteReviews]);
         setReviews(merged);
         writeCachedReviews(merged);
+        if (hasNewRemoteReview) {
+          setLiveArrivalCount((prev) => prev + 1);
+        }
         setIsLoading(false);
       },
       (error) => {
@@ -239,6 +263,7 @@ export function useFirestoreReviews() {
   return {
     reviews,
     isLoading,
+    liveArrivalCount,
     submitReview,
   };
 }
